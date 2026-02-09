@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Pro - Diego</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="crm-container">
+        <aside class="sidebar">
+            <h2>➕ Nuevo Cliente</h2>
+            <form id="crmForm">
+                <div class="input-group">
+                    <label>Nombre</label>
+                    <input type="text" id="nombre" required>
+                </div>
+                <div class="input-group">
+                    <label>Empresa</label>
+                    <input type="text" id="empresa">
+                </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="input-group">
+                    <label>Estado</label>
+                    <select id="estado">
+                        <option value="Lead">Lead</option>
+                        <option value="En proceso">En proceso</option>
+                        <option value="Cliente">Cliente</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-save">Guardar Cliente</button>
+            </form>
+        </aside>
+
+        <main class="content">
+            <header>
+                <h1>📊 Gestión de Contactos</h1>
+                <div class="header-actions">
+                    <button id="theme-toggle" class="btn-theme">🌙</button>
+                    <input type="text" id="search" placeholder="Buscar...">
+                </div>
+            </header>
+
+            <div class="stats-container">
+                <div class="stat-card">Total <span id="count-total">0</span></div>
+                <div class="stat-card lead">Leads <span id="count-leads">0</span></div>
+                <div class="stat-card process">Procesos <span id="count-process">0</span></div>
+                <div class="stat-card client">Clientes <span id="count-clients">0</span></div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Empresa</th>
+                        <th>Email</th>
+                        <th>Estado</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
