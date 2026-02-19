@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carolina Vega | Web Oficial</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main>
+    <section id="heroe" aria-label="Portada">
+      <header>
+        <h1>Carolina<br>Vega</h1>
+        <nav aria-label="Navegación principal">
+          <a href="index.html" aria-current="page">Inicio</a>
+          <a href="biografia.html">Biografía</a>
+          <a href="musica.html">Música</a>
+          <a href="tour.html">Tour</a>
+          <a href="galeria.html">Galería</a>
+          <a href="contacto.html">Contacto</a>
+          <span></span>
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="X">x</a>
+          <a href="https://www.youtube.com/watch?v=kkNELxvI0D0" aria-label="YouTube">▶</a>
+        </nav>
+      </header>
+
+      <article id="destacado">
+        <h2>Carolina<br>Vega</h2>
+        <p class="kicker">NUEVO ÁLBUM DISPONIBLE AHORA</p>
+        <h3>Entre Luces y Sombras</h3>
+        <p>
+          <a class="boton btn-reproducir" href="#video-seccion">Escuchar ahora</a>
+          <a class="boton negro" href="#video-seccion">Ver vídeo</a>
+        </p>
+        <p class="plataformas">
+          <a href="#">Spotify</a> <a href="#">Apple</a> <a href="#">YT Music</a>
+        </p>
+      </article>
+    </section>
+
+    <section id="contenido">
+      <section id="albumes">
+        <h4>DISCOS PUBLICADOS</h4>
+        <article>
+          <img src="img/portada.png" alt="Entre Luces y Sombras">
+          <div class="album-info">
+            <h5>Entre Luces y Sombras</h5>
+            <p>2024 · Álbum Completo</p>
+            <a class="boton" href="#">Escuchar en Spotify</a>
+          </div>
+        </article>
+      </section>
+
+      <section id="bloques">
+        <section id="video-seccion" class="panel">
+          <h4>VÍDEO OFICIAL: SUERTE</h4>
+          <div class="video-responsive">
+            <iframe 
+                id="video-player"
+                src="https://www.youtube.com/embed/kkNELxvI0D0?enablejsapi=1" 
+                title="Carolina Vega - Suerte" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+          </div>
+        </section>
+
+        <aside id="tienda" class="panel">
+          <h4>MERCHANDISING</h4>
+          <img src="img/merch.png" alt="Merchandising">
+          <p>Camiseta Oficial "Suerte"</p>
+          <a class="boton negro grande" href="#">¡Compra ahora!</a>
+        </aside>
+      </section>
+    </section>
+  </main>
+
+  <footer>© 2026 CAROLINA VEGA · TODOS LOS DERECHOS RESERVADOS</footer>
+
+  <script>
+    const btnEscuchar = document.querySelector('.btn-reproducir');
+    const iframe = document.getElementById('video-player');
+
+    btnEscuchar.addEventListener('click', function() {
+      // Al hacer clic, añadimos autoplay al src del vídeo para que empiece solo
+      let symbol = iframe.src.indexOf("?") > -1 ? "&" : "?";
+      iframe.src += symbol + "autoplay=1";
+    });
+  </script>
+
+</body>
+</html>

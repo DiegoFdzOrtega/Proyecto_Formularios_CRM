@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<productos>
+    <producto>
+        <nombre>jocarsa | teal</nombre>
+        <descripcion>Gestión empresarial low-code para equipos ágiles.</descripcion>
+        <logo>https://static.jocarsa.com/logos/teal.png</logo>
+        <enlace>?producto=teal</enlace>
+    </producto>
+    <producto>
+        <nombre>jocarsa | rosybrown</nombre>
+        <descripcion>Facturación inteligente para autónomos y PYMEs.</descripcion>
+        <logo>https://static.jocarsa.com/logos/rosybrown.png</logo>
+        <enlace>?producto=rosybrown</enlace>
+    </producto>
+    <producto>
+        <nombre>jocarsa | royalblue</nombre>
+        <descripcion>Sistema de reservas online con integración de pagos.</descripcion>
+        <logo>https://static.jocarsa.com/logos/royalblue.png</logo>
+        <enlace>?producto=royalblue</enlace>
+    </producto>
+    <producto>
+        <nombre>jocarsa | darkolivegreen</nombre>
+        <descripcion>Comunicación corporativa segura y privada.</descripcion>
+        <logo>https://static.jocarsa.com/logos/darkolivegreen.png</logo>
+        <enlace>?producto=darkolivegreen</enlace>
+    </producto>
+    <producto>
+        <nombre>jocarsa | darkkhaki</nombre>
+        <descripcion>Notas colaborativas en tiempo real.</descripcion>
+        <logo>https://static.jocarsa.com/logos/darkkhaki.png</logo>
+        <enlace>?producto=darkkhaki</enlace>
+    </producto>
+    <producto>
+        <nombre>jocarsa | lightsalmon</nombre>
+        <descripcion>Calendarios compartidos y gestión de eventos.</descripcion>
+        <logo>https://static.jocarsa.com/logos/lightsalmon.png</logo>
+        <enlace>?producto=lightsalmon</enlace>
+    </producto>
+    <producto>
+        <nombre>jocarsa | lightgreen</nombre>
+        <descripcion>Documentación técnica y Wiki de proyectos.</descripcion>
+        <logo>https://static.jocarsa.com/logos/lightgreen.png</logo>
+        <enlace>?producto=lightgreen</enlace>
+    </producto>
+    <producto>
+        <nombre>jocarsa | firebrick</nombre>
+        <descripcion>Seguridad avanzada y protección de datos.</descripcion>
+        <logo>https://static.jocarsa.com/logos/firebrick.png</logo>
+        <enlace>?producto=firebrick</enlace>
+    </producto>
+</productos>

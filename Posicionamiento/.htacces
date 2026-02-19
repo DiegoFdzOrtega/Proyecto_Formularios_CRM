@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Quitar la extensión .php de las URLs
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# URL Amigable para productos: /recortable/12
+RewriteRule ^recortable/([0-9]+) producto.php?id=$1 [NC,L]
+
+# URL Amigable para categorías: /categoria/5
+RewriteRule ^categoria/([0-9]+) catalogo.php?cat=$1 [NC,L]

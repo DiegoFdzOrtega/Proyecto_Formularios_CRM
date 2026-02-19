@@ -1,0 +1,15 @@
+{
+	"folders": [
+		{
+			"name": "DAM1",
+			"path": "."
+		},
+		{
+			"name": "ProyectosDam",
+			"path": "../ProyectosDam/ProyectosDam"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "DAM1"
+	}
+}

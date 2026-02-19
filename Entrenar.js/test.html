@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sincronización Total - Apex Shop</title>
+    <script src="https://unpkg.com/brain.js"></script>
+    <style>
+        body { background: #020617; color: white; font-family: sans-serif; display: flex; gap: 20px; padding: 20px; }
+        #chat { flex: 1; background: #0f172a; padding: 20px; border-radius: 10px; border: 1px solid #334155; }
+        #memory-panel { flex: 1; background: #1e293b; padding: 20px; border-radius: 10px; border: 1px solid #38bdf8; height: 500px; overflow-y: auto; }
+        .memory-item { background: #020617; padding: 10px; margin-bottom: 10px; border-radius: 5px; border-left: 5px solid #38bdf8; }
+        input { width: 80%; padding: 10px; background: #020617; border: 1px solid #334155; color: white; }
+        button { padding: 10px; background: #38bdf8; border: none; cursor: pointer; font-weight: bold; }
+        .msg { margin: 10px 0; padding: 8px; border-radius: 5px; }
+        .bot { background: #334155; }
+        .user { background: #0ea5e9; text-align: right; }
+    </style>
+</head>
+<body>
+
+    <div id="chat">
+        <h3>CHAT IA</h3>
+        <div id="chat-window" style="height: 300px; overflow-y: auto; margin-bottom: 10px;"></div>
+        <input type="text" id="userInput" placeholder="Escribe algo...">
+        <button onclick="enviar()">ENVIAR</button>
+    </div>
+
+    <div id="memory-panel">
+        <h3>🧠 CEREBRO (Memoria Real)</h3>
+        <div id="memory-list"></div>
+    </div>
+
+    <script>
+        const net = new brain.NeuralNetwork();
+        let trainingData = JSON.parse(localStorage.getItem('datos_ia')) || [{ input: "hola", output: { saludo: 1 } }];
+        let responses = JSON.parse(localStorage.getItem('resps_ia')) || { saludo: "¡Hola Diego!" };
+        let lastInput = "";
+
+        // 1. DIBUJAR LA MEMORIA (DERECHA)
+        function actualizarDerecha() {
+            const lista = document.getElementById('memory-list');
+            lista.innerHTML = "";
+            trainingData.forEach(item => {
+                const id = Object.keys(item.output)[0];
+                const div = document.createElement('div');
+                div.className = "memory-item";
+                div.innerHTML = `<b>P:</b> ${item.input}<br><b>R:</b> ${responses[id]}`;
+                lista.appendChild(div);
+            });
+            console.log("Panel derecho actualizado");
+        }
+
+        // 2. ENTRENAR Y GUARDAR
+        function entrenar() {
+            const vocab = Array.from(new Set(trainingData.flatMap(d => d.input.split(' '))));
+            const dataset = trainingData.map(d => {
+                const vector = new Array(vocab.length).fill(0);
+                d.input.split(' ').forEach(w => { if(vocab.indexOf(w) !== -1) vector[vocab.indexOf(w)] = 1; });
+                return { input: vector, output: d.output };
+            });
+
+            net.train(dataset, { iterations: 100 });
+            localStorage.setItem('datos_ia', JSON.stringify(trainingData));
+            localStorage.setItem('resps_ia', JSON.stringify(responses));
+            actualizarDerecha();
+        }
+
+        // 3. ENVIAR MENSAJE
+        function enviar() {
+            const input = document.getElementById('userInput');
+            const texto = input.value.trim().toLowerCase();
+            if(!texto) return;
+
+            addMsg(texto, 'user');
+            input.value = "";
+
+            if(lastInput) {
+                const id = "i" + Date.now();
+                trainingData.push({ input: lastInput, output: { [id]: 1 } });
+                responses[id] = texto;
+                lastInput = "";
+                addMsg("¡Aprendido! Mira a la derecha.", 'bot');
+                entrenar();
+                return;
+            }
+
+            // Lógica simple de respuesta
+            const idExistente = trainingData.find(d => d.input === texto);
+            if(idExistente) {
+                const id = Object.keys(idExistente.output)[0];
+                addMsg(responses[id], 'bot');
+            } else {
+                lastInput = texto;
+                addMsg("No sé eso... ¿Qué respondo?", 'bot');
+            }
+        }
+
+        function addMsg(t, s) {
+            const win = document.getElementById('chat-window');
+            win.innerHTML += `<div class="msg ${s}">${t}</div>`;
+            win.scrollTop = win.scrollHeight;
+        }
+
+        // Ejecutar al cargar
+        window.onload = () => {
+            actualizarDerecha();
+            entrenar();
+        };
+    </script>
+</body>
+</html>
